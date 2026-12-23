@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: seansflow-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-seansflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-seansflow}
+      POSTGRES_DB: ${POSTGRES_DB:-seansflow}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-seansflow} -d ${POSTGRES_DB:-seansflow}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - seansflow_pgdata:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: seansflow-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-seansflow}:${POSTGRES_PASSWORD:-seansflow}@db:5432/${POSTGRES_DB:-seansflow}
+      DEFAULT_SESSION_DURATION_MINUTES: ${DEFAULT_SESSION_DURATION_MINUTES:-50}
+      BUFFER_MINUTES_BETWEEN_SESSIONS: ${BUFFER_MINUTES_BETWEEN_SESSIONS:-15}
+      MIN_CANCEL_HOURS_BEFORE_SESSION: ${MIN_CANCEL_HOURS_BEFORE_SESSION:-24}
+    ports:
+      - "3000:3000"
+
+volumes:
+  seansflow_pgdata:

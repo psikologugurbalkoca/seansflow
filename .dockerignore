@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+.pglite
+coverage
+*.zip
+repo_bundle.txt
+git_history.txt

@@ -1,4 +1,4 @@
-name: CI Pipeline
+name: SeansFlow CI Pipeline
 
 on:
   push:
@@ -7,11 +7,98 @@ on:
     branches: [ main ]
 
 jobs:
-  lint-and-test:
+  lint-typecheck-and-test:
+    name: Lint, Typecheck & PostgreSQL Tests
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: seansflow
+          POSTGRES_PASSWORD: seansflow_ci_password
+          POSTGRES_DB: seansflow_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Skeleton check
-        run: echo "SeansFlow başlangıç iskeleti doğrulandı."
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run Unit & Parallel Concurrency Tests (PostgreSQL 16)
+        env:
+          DATABASE_URL: postgresql://seansflow:seansflow_ci_password@127.0.0.1:5432/seansflow_test
+        run: npm test
+
+      - name: Build Next.js production bundle
+        run: npm run build
+
+  docker-smoke-test:
+    name: Docker Build & /health Smoke Test
+    runs-on: ubuntu-latest
+    needs: lint-typecheck-and-test
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: seansflow
+          POSTGRES_PASSWORD: seansflow_ci_password
+          POSTGRES_DB: seansflow_smoke
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build production Docker image
+        run: docker build -t seansflow:ci .
+
+      - name: Run container and verify /health endpoint
+        run: |
+          docker run -d --name seansflow-smoke --network host \
+            -e DATABASE_URL=postgresql://seansflow:seansflow_ci_password@127.0.0.1:5432/seansflow_smoke \
+            seansflow:ci
+
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:3000/health | grep -q '"status":"ok"'; then
+              echo "Health endpoint verified!"
+              curl -fsS http://127.0.0.1:3000/health
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Health check failed. Container logs:"
+          docker logs seansflow-smoke
+          exit 1
+
+      - name: Cleanup container
+        if: always()
+        run: docker rm -f seansflow-smoke || true
