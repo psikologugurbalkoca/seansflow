@@ -1,0 +1,35 @@
+{
+  "project_name": "SeansFlow - Psikolojik Danışmanlık Seans ve Randevu Yönetim Sistemi",
+  "live_url": "https://seansflow.vercel.app",
+  "health_endpoint": "https://seansflow.vercel.app/health",
+  "repo_url": "https://github.com/psikologugurbalkoca/seansflow",
+  "ci_run_url": "https://github.com/psikologugurbalkoca/seansflow/actions",
+  "demo_video_url": "https://youtu.be/TBD",
+  "demo_timestamps": {
+    "live_product_walkthrough": "00:15",
+    "core_logic_and_error_case": "01:40",
+    "ci_cd_and_ai_workflow": "03:10"
+  },
+  "tech_stack": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Drizzle ORM",
+    "PostgreSQL",
+    "Vitest",
+    "Docker",
+    "GitHub Actions",
+    "Vercel"
+  ],
+  "ai_tools_used": [
+    "Google Antigravity"
+  ],
+  "team_members": [
+    {
+      "name": "Uğur Balkoca",
+      "student_id": "2528004002",
+      "github_username": "psikologugurbalkoca",
+      "role": "Full-Stack, Mimari, DevOps & QA"
+    }
+  ]
+}
