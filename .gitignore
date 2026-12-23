@@ -18,6 +18,7 @@ dist/
 .pglite/
 coverage/
 *.log
+*.tsbuildinfo
 npm-debug.log*
 
 # OS / IDE
