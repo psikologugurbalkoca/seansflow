@@ -31,7 +31,10 @@ function isPostgresUrl(url: string | undefined): boolean {
 }
 
 function createDbState(): DbState {
-  const url = process.env.DATABASE_URL?.trim();
+  const url =
+    process.env.DATABASE_URL?.trim() ||
+    process.env.POSTGRES_URL?.trim() ||
+    process.env.POSTGRES_PRISMA_URL?.trim();
 
   if (url && isPostgresUrl(url)) {
     const needsSsl =
