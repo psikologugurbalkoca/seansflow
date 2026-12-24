@@ -3,12 +3,12 @@
   "live_url": "https://seansflow.vercel.app",
   "health_endpoint": "https://seansflow.vercel.app/health",
   "repo_url": "https://github.com/psikologugurbalkoca/seansflow",
-  "ci_run_url": "https://github.com/psikologugurbalkoca/seansflow/actions/runs/51332298794",
-  "demo_video_url": "https://youtu.be/TBD",
+  "ci_run_url": "https://github.com/psikologugurbalkoca/seansflow/actions/runs/51563073115",
+  "demo_video_url": "https://youtu.be/YjWMbuAZdkU",
   "demo_timestamps": {
-    "live_product_walkthrough": "00:15",
-    "core_logic_and_error_case": "01:40",
-    "ci_cd_and_ai_workflow": "03:10"
+    "live_product_walkthrough": "00:00",
+    "core_logic_and_error_case": "01:10",
+    "ci_cd_and_ai_workflow": "03:46"
   },
   "tech_stack": [
     "Next.js",
