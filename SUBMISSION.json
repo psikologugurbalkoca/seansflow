@@ -3,7 +3,7 @@
   "live_url": "https://seansflow.vercel.app",
   "health_endpoint": "https://seansflow.vercel.app/health",
   "repo_url": "https://github.com/psikologugurbalkoca/seansflow",
-  "ci_run_url": "https://github.com/psikologugurbalkoca/seansflow/actions",
+  "ci_run_url": "https://github.com/psikologugurbalkoca/seansflow/actions/runs/51332298794",
   "demo_video_url": "https://youtu.be/TBD",
   "demo_timestamps": {
     "live_product_walkthrough": "00:15",
