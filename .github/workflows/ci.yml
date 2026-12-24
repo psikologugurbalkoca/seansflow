@@ -16,8 +16,8 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: seansflow
-          POSTGRES_PASSWORD: seansflow_ci_password
           POSTGRES_DB: seansflow_test
+          POSTGRES_HOST_AUTH_METHOD: trust
         ports:
           - 5432:5432
         options: >-
@@ -47,7 +47,7 @@ jobs:
 
       - name: Run Unit & Parallel Concurrency Tests (PostgreSQL 16)
         env:
-          DATABASE_URL: postgresql://seansflow:seansflow_ci_password@127.0.0.1:5432/seansflow_test
+          DATABASE_URL: postgresql://seansflow@127.0.0.1:5432/seansflow_test
         run: npm test
 
       - name: Build Next.js production bundle
@@ -63,8 +63,8 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: seansflow
-          POSTGRES_PASSWORD: seansflow_ci_password
           POSTGRES_DB: seansflow_smoke
+          POSTGRES_HOST_AUTH_METHOD: trust
         ports:
           - 5432:5432
         options: >-
@@ -83,7 +83,7 @@ jobs:
       - name: Run container and verify /health endpoint
         run: |
           docker run -d --name seansflow-smoke --network host \
-            -e DATABASE_URL=postgresql://seansflow:seansflow_ci_password@127.0.0.1:5432/seansflow_smoke \
+            -e DATABASE_URL=postgresql://seansflow@127.0.0.1:5432/seansflow_smoke \
             seansflow:ci
 
           for i in $(seq 1 20); do
